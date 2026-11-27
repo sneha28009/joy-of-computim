@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Validation</h1>
+<button class="button" id="runValidation">Run built-in validation matrix</button>
+<table id="validationTable"><thead><tr><th>Check</th><th>Status</th></tr></thead><tbody></tbody></table>
+<section class="panel"><h2>Key Scientific Controls &amp; Documented Limitations</h2>
+<table><thead><tr><th>Control</th><th>Limitation</th></tr></thead><tbody>
+<tr><td>Immutable raw rows</td><td>Browser session storage is needed for persistence across server restarts.</td></tr>
+<tr><td>Copper EF switch</td><td>Formula 5.12×10⁻¹³ remains disabled until instructor confirmation.</td></tr>
+<tr><td>MATLAB fallback</td><td>Requested MATLAB mode transparently falls back to Python.</td></tr>
+<tr><td>LED knee</td><td>Tangent-intercept detection is user-overridable and approximate.</td></tr>
+</tbody></table></section>
+{% endblock %}

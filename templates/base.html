@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} | AU-QUASAR</title>
+  <link rel="stylesheet" href="/static/css/site.css">
+  <script src="/static/vendor/plotly.min.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal">AU</div>
+      <div><strong>AU-QUASAR</strong><span>Alliance University Scientific Instrumentation</span></div>
+    </div>
+    <div class="course">PHYSICS 1 · E4QAA 26201</div>
+  </header>
+  <nav class="tabs" aria-label="Main navigation">
+    <a class="{% if active=='home' %}active{% endif %}" href="/">Home</a>
+    <a class="{% if active=='theory' %}active{% endif %}" href="/theory">Theory</a>
+    <a class="{% if active=='experimental' %}active{% endif %}" href="/experimental">Experimental Lab</a>
+    <a class="{% if active=='theoretical' %}active{% endif %}" href="/theoretical">Theoretical Lab</a>
+    <a class="{% if active=='thermal' %}active{% endif %}" href="/thermal">Thermal Lab</a>
+    <a class="{% if active=='analysis' %}active{% endif %}" href="/analysis">Data Analysis &amp; Reports</a>
+    <a class="{% if active=='validation' %}active{% endif %}" href="/validation">Validation</a>
+    <a class="{% if active=='references' %}active{% endif %}" href="/references">References</a>
+    <a class="{% if active=='about' %}active{% endif %}" href="/about">About Team</a>
+  </nav>
+  <div class="breadcrumb">AU-QUASAR &raquo; <strong>{{ page_title }}</strong></div>
+  <div class="layout">
+    <main>{% block content %}{% endblock %}</main>
+    <aside>
+      <section class="widget">
+        <h3>Quick Links</h3>
+        <a href="/experimental">Enter observations</a>
+        <a href="/theoretical">Run simulators</a>
+        <a href="/analysis">Regression &amp; reports</a>
+        <a href="/validation">Run validation</a>
+      </section>
+      <section class="widget engine-widget">
+        <h3>Compute Engine</h3>
+        <span id="engineBadge" class="badge purple">Checking...</span>
+      </section>
+      <section class="widget">
+        <h3>Data Integrity</h3>
+        <span class="badge measured">Measured</span>
+        <span class="badge calculated">Calculated</span>
+        <span class="badge reference">Reference</span>
+        <span class="badge simulated">Simulated</span>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <span>&copy; 2026 AU-QUASAR, Alliance University</span>
+    <span>Best viewed in a modern browser</span>
+  </footer>
+</div>
+<div id="loading" class="loading" hidden>Loading...</div>
+<div id="alert" class="alert" role="alert" hidden></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

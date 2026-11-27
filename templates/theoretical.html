@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Theoretical Lab</h1>
+<section class="panel">
+  <h2>Bandgap converter &amp; LED colour</h2>
+  <label>Wavelength (nm) <input id="convNm" type="number" value="525"></label>
+  <button class="button" id="convertBandgap">Convert</button>
+  <div id="convResult" class="result"></div>
+</section>
+<section class="panel">
+  <h2>Varshni simulator <span class="badge reference">Reference presets</span></h2>
+  <div class="form-grid">
+    <label>Preset<select id="varPreset"><option value="gaas">GaAs: 1.519, 5.41e-4, 204</option><option value="gaN">GaN: 3.47, 9.09e-4, 600</option><option value="si">Si: 1.17, 4.73e-4, 636</option></select></label>
+    <label>Eg(0) (eV)<input id="eg0" type="number" value="1.519" step="0.001"></label>
+    <label>α (eV/K)<input id="alpha" type="number" value="0.000541" step="0.000001"></label>
+    <label>β (K)<input id="beta" type="number" value="204"></label>
+  </div>
+  <p class="warning">Preset values are Reference values; verify against literature.</p>
+  <button class="button" id="runVarshni">Plot Eg(T)</button><button class="button download" data-matlab="varshni">Download .m script</button>
+  <div id="varPlot" class="plot"></div>
+</section>
+<section class="panel"><h2>Planck blackbody</h2>
+  <label>Temperature: <input id="tempPlanck" type="range" min="1000" max="7000" value="4000" step="100"> <b id="tempLabel">4000 K</b></label>
+  <label><input id="ledOverlay" type="checkbox"> Overlay narrow LED band</label>
+  <button class="button" id="runBlackbody">Plot spectrum</button><button class="button download" data-matlab="planck_blackbody">Download .m script</button>
+  <div id="bbPlot" class="plot"></div>
+</section>
+<section class="panel"><h2>Fermi-Dirac</h2>
+  <label>EF (eV)<input id="ef" type="number" value="7" step="0.1"></label>
+  <label>T (K)<input id="fermT" type="number" value="300"></label>
+  <button class="button" id="runFermi">Plot occupancy</button><button class="button download" data-matlab="fermi_dirac">Download .m script</button>
+  <div id="fermiPlot" class="plot"></div></section>
+<section class="panel"><h2>Transient thermal response</h2>
+  <label>τ (s)<input id="tauTrans" type="number" value="20"></label><button class="button" id="runTransient">Plot heating/cooling</button>
+  <div id="transPlot" class="plot"></div></section>
+{% endblock %}

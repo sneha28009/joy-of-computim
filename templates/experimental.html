@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Experimental Lab</h1>
+<div class="tabs" id="labTabs"><button class="active" data-tab="led">Practicum 5 · LED</button><button data-tab="copper">Practicum 11 · Copper</button><button data-tab="ntc">Practicum 13 · NTC</button></div>
+<section class="tab-panel" id="led">
+  <fieldset><legend>LED optical and I-V measurements</legend>
+  <div class="toolbar"><button class="button" id="demoLed">Load demo data</button><button class="button secondary" data-clear="ledTable">Clear</button></div>
+  <div class="demo-label">SIMULATED DEMO DATA</div>
+  <table id="ledTable" class="editable"><thead><tr><th>LED name</th><th>Peak λ (nm) <span class="badge measured">Measured</span></th><th>Vknee (V) <span class="badge measured">Measured</span></th><th>Optical Eg (eV) <span class="badge calculated">Calculated</span></th><th>Anomaly</th></tr></thead>
+  <tbody><tr><td contenteditable>Red</td><td contenteditable>630</td><td contenteditable>1.83</td><td>—</td><td>—</td></tr><tr><td contenteditable>Green</td><td contenteditable>525</td><td contenteditable>2.31</td><td>—</td><td>—</td></tr><tr><td contenteditable>Blue</td><td contenteditable>470</td><td contenteditable>2.64</td><td>—</td><td>—</td></tr></tbody></table>
+  <button class="button" id="calcLed">Calculate LED results</button><button class="button download" data-matlab="led_vf_calibration">Download .m script</button>
+  <div id="ledResult" class="result"></div><div id="ledPlot" class="plot"></div>
+  </fieldset>
+</section>
+<section class="tab-panel" id="copper" hidden>
+  <fieldset><legend>Copper resistance vs temperature</legend>
+  <label><input type="checkbox" id="efConfirm"> confirmed with instructor (enables unverified EF formula)</label>
+  <div class="toolbar"><button class="button" id="demoCopper">Load demo data</button><button class="button secondary" data-clear="copperTable">Clear</button></div>
+  <table id="copperTable" class="editable"><thead><tr><th>T (°C) <span class="badge measured">Measured</span></th><th>V (V)</th><th>I (A)</th><th>R (Ω) <span class="badge calculated">Calculated</span></th><th>T (K)</th><th>Anomaly</th></tr></thead><tbody></tbody></table>
+  <button class="button" id="addCopperRow">Add row</button><button class="button" id="calcCopper">Calculate regression</button>
+  <button class="button download" data-matlab="copper_fit">Download .m script</button>
+  <div id="copperResult" class="result"></div><div id="copperPlot" class="plot"></div>
+  </fieldset>
+</section>
+<section class="tab-panel" id="ntc" hidden>
+  <fieldset><legend>NTC thermistor</legend>
+  <label>Log convention <select id="ntcLog"><option value="ln">ln R</option><option value="log10">log10 R</option></select></label>
+  <div class="toolbar"><button class="button" id="demoNtc">Load demo data</button><button class="button secondary" data-clear="ntcTable">Clear</button></div>
+  <table id="ntcTable" class="editable"><thead><tr><th>T (°C) <span class="badge measured">Measured</span></th><th>R (Ω) <span class="badge measured">Measured</span></th><th>T (K) <span class="badge calculated">Calculated</span></th><th>Anomaly</th></tr></thead><tbody></tbody></table>
+  <button class="button" id="addNtcRow">Add row</button><button class="button" id="calcNtc">Fit NTC</button><button class="button download" data-matlab="ntc_fit">Download .m script</button>
+  <div id="ntcResult" class="result"></div><div id="ntcPlot" class="plot"></div>
+  </fieldset>
+</section>
+{% endblock %}

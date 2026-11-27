@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Data Analysis &amp; Reports</h1>
+<section class="panel"><h2>Generic regression</h2>
+  <label><input type="file" id="csvFile" accept=".csv"></label>
+  <textarea id="regData" rows="7" placeholder="x,y&#10;1,2.1&#10;2,4.0&#10;3,6.2"></textarea>
+  <div class="form-grid"><label>Model<select id="regKind"><option value="linear">Linear</option><option value="exponential">Exponential</option><option value="polynomial">Polynomial</option></select></label><label>Polynomial degree<input id="polyDegree" type="number" value="2" min="1" max="5"></label></div>
+  <button class="button" id="runRegression">Run regression</button><button class="button download" id="saveSession">Save session</button>
+  <div id="regResult" class="result"></div><div id="regPlot" class="plot"></div>
+  <p class="warning">A high R² alone never proves physical correctness.</p>
+</section>
+<section class="panel"><h2>Uncertainty calculator</h2>
+  <div class="form-grid"><label>Quantity<select id="uncQuantity"><option value="wavelength">E=1240/λ</option><option value="rtheta">Rθ</option><option value="kt">kT</option><option value="beta">β</option></select></label>
+  <label>Nominal value<input id="uncValue" type="number" value="470"></label><label>Uncertainty<input id="uncSigma" type="number" value="2"></label></div>
+  <button class="button" id="runUncertainty">Propagate</button><div id="uncResult" class="result"></div>
+</section>
+<section class="panel"><h2>Experiment report</h2>
+  <input id="reportTitle" value="Practicum 5 - LED Characteristics">
+  <button class="button" id="makePdf">Generate 10-section PDF</button>
+</section>
+<section class="panel"><h2>Exports</h2><a class="button download" href="/api/export/csv">Export CSV</a><a class="button download" href="/api/export/json">Export JSON</a></section>
+{% endblock %}

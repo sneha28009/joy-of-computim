@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Theory</h1>
+<div class="accordion">
+  <button class="accordion-head">Planck-Einstein and LED bandgap</button>
+  <div class="accordion-body"><p><b>E = hv = hc/λ</b>; approximately <b>E(eV) = 1240/λ(nm)</b>.</p><p>The electrical estimate qV<sub>turn-on</sub> and optical estimate hc/λ<sub>peak</sub> are distinct approximations, not necessarily a fundamental bandgap.</p></div>
+  <button class="accordion-head">Varshni relation</button>
+  <div class="accordion-body"><p><b>E<sub>g</sub>(T) = E<sub>g</sub>(0) − αT²/(T+β)</b></p></div>
+  <button class="accordion-head">NTC thermistor</button>
+  <div class="accordion-body"><p><b>R(T)=R0 exp[β(1/T−1/T0)]</b>. ln R versus 1/T uses natural logarithms; log10 resistance adds factor 2.303 in β conversion.</p></div>
+  <button class="accordion-head">Fermi-Dirac statistics</button>
+  <div class="accordion-body"><p><b>f(E)=1/(1+exp[(E−EF)/(kBT)])</b>; f(EF)=0.5.</p></div>
+  <button class="accordion-head">Thermal resistance</button>
+  <div class="accordion-body"><p><b>Rθ=(Tj−Ta)/Pdiss</b>, <b>Pheat≈Electrical−Optical</b>, <b>τ=Rth Cth</b>.</p></div>
+</div>
+<section class="panel"><h2>Symbols and Units</h2>
+<table><thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th></tr></thead><tbody>
+<tr><td>E</td><td>Photon energy</td><td>eV or J</td></tr><tr><td>λ</td><td>Wavelength</td><td>nm or m</td></tr><tr><td>T</td><td>Temperature</td><td>K or °C</td></tr><tr><td>Rθ</td><td>Thermal resistance</td><td>°C/W</td></tr><tr><td>τ</td><td>Thermal time constant</td><td>s</td></tr>
+</tbody></table></section>
+<aside class="limitation"><strong>Limitations:</strong> Finite LED linewidth, device physics and datasheet verification can invalidate simple estimates.</aside>
+{% endblock %}

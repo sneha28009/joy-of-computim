@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Optoelectronic Quantum Bandgap &amp; Thermal Resistance Calibrator</h1>
+  <p>A software-assisted analysis platform for LED bandgap, copper Fermi-energy and NTC thermistor practical work.</p>
+</div>
+<section class="panel">
+  <h2>Project Rationale</h2>
+  <p>AU-QUASAR combines raw observation entry, unit-aware calculations, regression, uncertainty and reproducible reporting for Practicum 5, 11 and 13.</p>
+  <h3>Competency Statement</h3>
+  <p>Students can distinguish measured, calculated, reference and simulated quantities while performing transparent optoelectronic and thermal analysis.</p>
+</section>
+<section class="panel"><h2>Course Outcomes</h2>
+  <ol><li><strong>CO i:</strong> Explain quantum and semiconductor principles.</li>
+      <li><strong>CO ii:</strong> Acquire and process experimental observations.</li>
+      <li><strong>CO iii:</strong> Quantify fitting, uncertainty and thermal behaviour.</li>
+      <li><strong>CO iv:</strong> Present reproducible scientific conclusions.</li></ol>
+</section>
+<section class="module-grid">
+  <a href="/experimental"><b>Experimental Lab</b><span>LED, Copper, NTC</span></a>
+  <a href="/theoretical"><b>Theoretical Lab</b><span>Bandgap and spectra</span></a>
+  <a href="/thermal"><b>Thermal Lab</b><span>Vf, Rθ and cooling</span></a>
+  <a href="/analysis"><b>Reports</b><span>Regression and PDF</span></a>
+</section>
+<section class="panel quick">
+  <h2>Quick Calculator</h2>
+  <label>Wavelength (nm) <input id="quickNm" type="number" value="470" min="1"></label>
+  <button class="button" id="quickCalc">Calculate</button>
+  <div id="quickResult" class="result">No calculation yet.</div>
+</section>
+{% endblock %}

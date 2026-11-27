@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Thermal Lab</h1>
+<section class="panel"><h2>Vf(T) calibration</h2>
+  <div class="toolbar"><button class="button" id="demoVf">Load demo data</button><button class="button secondary" data-clear="vfTable">Clear</button></div>
+  <table id="vfTable" class="editable"><thead><tr><th>T (°C) <span class="badge measured">Measured</span></th><th>Vf (V) <span class="badge measured">Measured</span></th><th>Residual <span class="badge calculated">Calculated</span></th></tr></thead><tbody></tbody></table>
+  <button class="button" id="calcVf">Fit Vf(T)</button><button class="button download" data-matlab="thermal_resistance">Download .m script</button>
+  <div id="vfResult" class="result"></div><div id="vfPlot" class="plot"></div>
+</section>
+<section class="panel"><h2>Power-step thermal resistance</h2>
+  <p>Pheat = V × I − P<sub>optical</sub>. Optical power defaults to 0 and must be entered with provenance.</p>
+  <div class="form-grid"><label>Poptical (W)<input id="popt" type="number" value="0" step="0.001"></label><label>Ambient (°C)<input id="ta" type="number" value="25"></label></div>
+  <textarea id="rthetaInput" rows="5" placeholder="Power (W), Tj-Ta (°C), one row per observation&#10;0.10,5&#10;0.20,10&#10;0.30,15"></textarea>
+  <button class="button" id="calcRtheta">Calculate Rθ</button><div id="rthetaResult" class="result"></div><div id="rthetaPlot" class="plot"></div>
+</section>
+<section class="panel"><h2>Cooling-curve extrapolation</h2>
+  <textarea id="coolInput" rows="5" placeholder="Time (s), temperature (°C), one row per observation&#10;0,70&#10;10,64&#10;20,59"></textarea>
+  <label>Ambient (°C)<input id="coolTa" type="number" value="25"></label>
+  <button class="button" id="calcCooling">Fit cooling curve</button><div id="coolResult" class="result"></div><div id="coolPlot" class="plot"></div>
+</section>
+<section class="panel"><h2>Series thermal network</h2>
+  <div class="form-grid"><label>Rjc (°C/W)<input id="rjc" type="number" value="2"></label><label>Rcs<input id="rcs" type="number" value="3"></label><label>Rsa<input id="rsa" type="number" value="8"></label></div>
+  <button class="button" id="calcNetwork">Calculate total</button><div id="networkResult" class="result"></div>
+  <p class="warning">NTC or ambient readings are never treated directly as LED junction temperature.</p>
+</section>
+{% endblock %}
