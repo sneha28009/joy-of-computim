@@ -1,2 +1,2 @@
 @echo off
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8040
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0run.ps1"

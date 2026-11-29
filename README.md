@@ -14,7 +14,9 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8040
 ```
 
-Or run `run.bat`. Open http://127.0.0.1:8040.
+Or run `run.bat` or `.\run.ps1`. The Windows launcher starts Uvicorn and uses
+`.venv\Scripts\python.exe` when the virtual environment exists. Open
+http://127.0.0.1:8040.
 
 To listen on all interfaces:
 ```powershell
