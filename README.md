@@ -2,21 +2,26 @@
 
 Locally hosted FastAPI + Jinja2 scientific analysis platform for Alliance University Physics 1.
 
-## Setup
+## Run on Windows
+
+Run `run.bat` or `.\run.ps1`. The launcher creates `.venv` if needed, installs
+or refreshes dependencies when `requirements.txt` changes, and starts the
+development server with automatic reload. The first run needs an internet
+connection to download dependencies.
+
+Open http://127.0.0.1:8040. Press `Ctrl+C` in the launcher window to stop.
+
+## Manual setup
+
 ```powershell
 cd D:\college\fastapi_projects
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-## Run
 ```powershell
 .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8040
 ```
-
-Or run `run.bat` or `.\run.ps1`. The Windows launcher starts Uvicorn and uses
-`.venv\Scripts\python.exe` when the virtual environment exists. Open
-http://127.0.0.1:8040.
 
 To listen on all interfaces:
 ```powershell
